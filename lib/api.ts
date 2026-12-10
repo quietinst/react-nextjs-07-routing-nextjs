@@ -15,13 +15,15 @@ const api = axios.create({
 
 export const fetchNotes = async (
   search: string,
-  page: number
+  page: number,
+  tag?: string
 ): Promise<FetchNotesResponse> => {
   const res = await api.get<FetchNotesResponse>('/notes', {
     params: {
       search,
       page,
       perPage: 12,
+      tag,
     },
   });
   return res.data;

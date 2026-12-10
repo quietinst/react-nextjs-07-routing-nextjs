@@ -13,7 +13,11 @@ import { useCallback, useState } from 'react';
 import { useDebouncedCallback } from 'use-debounce';
 import styles from './NotesPage.module.css';
 
-const NotesClient = () => {
+type Props = {
+  tag: string | undefined;
+};
+
+const NotesClient = ({ tag }: Props) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -23,8 +27,8 @@ const NotesClient = () => {
     isError,
     error,
   } = useQuery({
-    queryKey: ['notes', searchQuery, currentPage],
-    queryFn: () => fetchNotes(searchQuery, currentPage),
+    queryKey: ['notes', searchQuery, currentPage, tag],
+    queryFn: () => fetchNotes(searchQuery, currentPage, tag),
     placeholderData: keepPreviousData,
     refetchOnMount: false,
   });

@@ -4,14 +4,14 @@ A note-taking app: browse your notes, filter them by tag, search them, create
 new ones, delete the ones you no longer need, and open the details of a single
 note. Notes are stored on a remote backend.
 
-The NoteHub from the previous module with advanced routing: a custom 404 page,
-a tag filter built with parallel and catch-all routes, and a note preview in a
+The NoteHub from the previous module with advanced routing: a custom 404 page, a
+tag filter built with parallel and catch-all routes, and a note preview in a
 modal built with intercepting routes.
 
 ## Features
 
-- Pages: home (`/`), notes filtered by tag (`/notes/filter/[...slug]`), and
-  note details (`/notes/[id]`)
+- Pages: home (`/`), notes filtered by tag (`/notes/filter/[...slug]`), and note
+  details (`/notes/[id]`)
 - Sidebar with tag links (All notes, Todo, Work, Personal, Meeting, Shopping);
   the notes area changes without reloading the whole page
 - Note preview in a modal over the list; opening the same link directly shows
