@@ -1,5 +1,7 @@
 # 07 — NoteHub (routing)
 
+🔗 [Live demo](https://react-nextjs-07-routing-nextjs.vercel.app)
+
 A note-taking app: browse your notes, filter them by tag, search them, create
 new ones, delete the ones you no longer need, and open the details of a single
 note. Notes are stored on a remote backend.
