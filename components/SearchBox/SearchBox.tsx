@@ -9,9 +9,10 @@ const SearchBox = ({ initialValue, onChange }: SearchBoxProps) => {
     <input
       className={styles.input}
       type="text"
+      placeholder="Search notes"
+      aria-label="Search notes"
       defaultValue={initialValue}
       onChange={e => onChange(e.target.value)}
-      placeholder="Search notes"
     />
   );
 };
