@@ -4,6 +4,7 @@ import ApiError from '@/components/ApiError/ApiError';
 import Loader from '@/components/Loader/Loader';
 import Modal from '@/components/Modal/Modal';
 import { fetchNoteById } from '@/lib/api';
+import { formatDate } from '@/lib/utils';
 import { useQuery } from '@tanstack/react-query';
 import { useParams, useRouter } from 'next/navigation';
 import styles from './NotePreview.module.css';
@@ -21,6 +22,7 @@ const NotePreviewClient = () => {
     queryKey: ['note', id],
     queryFn: () => fetchNoteById(id),
     refetchOnMount: false,
+    retry: false,
   });
 
   if (isLoading) {
@@ -38,9 +40,6 @@ const NotePreviewClient = () => {
       </Modal>
     );
   }
-
-  const formatDate = (iso: string) =>
-    new Date(iso).toLocaleDateString('en-GB', { timeZone: 'UTC' });
 
   return (
     <Modal onClose={handleBack}>

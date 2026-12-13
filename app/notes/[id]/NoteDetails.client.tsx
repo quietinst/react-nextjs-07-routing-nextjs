@@ -3,6 +3,7 @@
 import ApiError from '@/components/ApiError/ApiError';
 import Loader from '@/components/Loader/Loader';
 import { fetchNoteById } from '@/lib/api';
+import { formatDate } from '@/lib/utils';
 import { useQuery } from '@tanstack/react-query';
 import { useParams, useRouter } from 'next/navigation';
 import styles from './NoteDetails.module.css';
@@ -20,14 +21,12 @@ const NoteDetailsClient = () => {
     queryKey: ['note', id],
     queryFn: () => fetchNoteById(id),
     refetchOnMount: false,
+    retry: false,
   });
 
   if (isLoading) return <Loader />;
 
   if (error || !note) return <ApiError message="Something went wrong." />;
-
-  const formatDate = (iso: string) =>
-    new Date(iso).toLocaleDateString('en-GB', { timeZone: 'UTC' });
 
   return (
     <main className={styles.main}>
