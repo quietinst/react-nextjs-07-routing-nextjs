@@ -1,11 +1,11 @@
 import styles from './LayoutNotes.module.css';
 
-type Props = {
+interface NotesLayoutProps {
   children: React.ReactNode;
   sidebar: React.ReactNode;
-};
+}
 
-const NotesLayout = ({ children, sidebar }: Props) => {
+const NotesLayout = ({ children, sidebar }: NotesLayoutProps) => {
   return (
     <section className={styles.container}>
       <aside className={styles.sidebar}>{sidebar}</aside>

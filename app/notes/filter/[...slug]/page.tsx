@@ -6,11 +6,11 @@ import {
 } from '@tanstack/react-query';
 import NotesClient from './Notes.client';
 
-type Props = {
+interface NotesProps {
   params: Promise<{ slug: string[] }>;
-};
+}
 
-const Notes = async ({ params }: Props) => {
+const Notes = async ({ params }: NotesProps) => {
   const queryClient = new QueryClient();
   const { slug } = await params;
   const tag = slug[0] === 'all' ? undefined : slug[0];

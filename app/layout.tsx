@@ -15,7 +15,7 @@ interface RootLayoutProps {
   modal: React.ReactNode;
 }
 
-export default function RootLayout({ children, modal }: RootLayoutProps) {
+const RootLayout = ({ children, modal }: RootLayoutProps) => {
   return (
     <html lang="en">
       <body>
@@ -28,4 +28,6 @@ export default function RootLayout({ children, modal }: RootLayoutProps) {
       </body>
     </html>
   );
-}
+};
+
+export default RootLayout;

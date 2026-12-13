@@ -2,11 +2,11 @@
 
 import ApiError from '@/components/ApiError/ApiError';
 
-type Props = {
+interface NoteDetailsErrorProps {
   error: Error;
-};
+}
 
-const NoteDetailsError = ({ error }: Props) => {
+const NoteDetailsError = ({ error }: NoteDetailsErrorProps) => {
   return (
     <ApiError message={`Could not fetch note details. ${error.message}`} />
   );

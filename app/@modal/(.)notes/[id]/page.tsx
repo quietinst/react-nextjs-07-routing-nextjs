@@ -6,11 +6,11 @@ import {
 } from '@tanstack/react-query';
 import NotePreviewClient from './NotePreview.client';
 
-type Props = {
+interface NotePreviewProps {
   params: Promise<{ id: string }>;
-};
+}
 
-const NotePreview = async ({ params }: Props) => {
+const NotePreview = async ({ params }: NotePreviewProps) => {
   const { id } = await params;
   const queryClient = new QueryClient();
 

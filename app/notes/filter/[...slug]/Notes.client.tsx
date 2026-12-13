@@ -13,11 +13,11 @@ import { useCallback, useState } from 'react';
 import { useDebouncedCallback } from 'use-debounce';
 import styles from './NotesPage.module.css';
 
-type Props = {
+interface NotesClientProps {
   tag: string | undefined;
-};
+}
 
-const NotesClient = ({ tag }: Props) => {
+const NotesClient = ({ tag }: NotesClientProps) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [isModalOpen, setIsModalOpen] = useState(false);
