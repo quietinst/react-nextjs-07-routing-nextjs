@@ -4,16 +4,20 @@ import styles from './Header.module.css';
 const Header = () => {
   return (
     <header className={styles.header}>
-      <Link href="/" aria-label="Home">
+      <Link href="/" aria-label="Home" className={styles.headerLink}>
         NoteHub
       </Link>
       <nav aria-label="Main Navigation">
         <ul className={styles.navigation}>
-          <li>
-            <Link href="/">Home</Link>
+          <li className={styles.navigationItem}>
+            <Link href="/" className={styles.navigationLink}>
+              Home
+            </Link>
           </li>
-          <li>
-            <Link href="/notes/filter/all">Notes</Link>
+          <li className={styles.navigationItem}>
+            <Link href="/notes/filter/all" className={styles.navigationLink}>
+              Notes
+            </Link>
           </li>
         </ul>
       </nav>
